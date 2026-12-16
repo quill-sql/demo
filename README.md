@@ -30,7 +30,7 @@ A minimal Vite + React + Express app that renders a Quill dashboard. The fronten
 
 ## Admin access
 
-The `/quill` endpoint in `server/index.ts` passes `adminEnabled: true` to the SDK. The Quill CLI needs it: the sample database is local, so `quill schema create` reads the tables' columns through this endpoint while the server is running (`quill env create --query-endpoint-url http://localhost:3456/quill`).
+The `/quill` endpoint in `server/index.ts` passes `adminEnabled: true` to the SDK. Onboarding needs it: the sample database is local, so Quill can't read the tables' columns itself. With the server running, `quill schema columns --script http://localhost:3456/quill` prints a `node -e` command that reads them through this endpoint and saves `.quill/tableSchemaData.json`, which `quill schema create` uses. The CLI itself never calls the endpoint.
 
 For a production deployment, you'd want to gate adminEnabled behind internal access rules, or only have it available in your hosted admin app.
 

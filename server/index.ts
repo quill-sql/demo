@@ -36,7 +36,8 @@ app.post('/quill', authenticate, async (req: Request, res: Response) => {
     const result = await quill.query({
       tenants: [{ tenantField: 'organization_id', tenantIds: [req.user!.organizationId] }],
       metadata: req.body.metadata,
-      // Lets the Quill CLI and the admin app run admin tasks through this endpoint.
+      // Lets admin tasks run through this endpoint: the command that
+      // `quill schema columns --script` prints, and the admin app.
       // In a real app, set it from your own authorization.
       adminEnabled: true,
     });

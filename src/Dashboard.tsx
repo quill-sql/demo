@@ -1,11 +1,11 @@
-import { StaticChart, useDashboard } from "@quillsql/react";
+import { Chart, useDashboard } from "@quillsql/react";
 import { DashboardFilters } from "./DashboardFilters";
 import "./dashboard.css";
 
 export function Dashboard({ dashboardName }: { dashboardName: string }) {
-  const { sections, isLoading, filters, applyFilters } = useDashboard(dashboardName);
+  const { sections, loading, filters, applyFilters } = useDashboard(dashboardName);
 
-  if (isLoading || !sections) return <div className="dashboard-status">Loading...</div>;
+  if (loading || !sections) return <div className="dashboard-status">Loading...</div>;
 
   return (
     <div className="dashboard">
@@ -36,7 +36,7 @@ export function Dashboard({ dashboardName }: { dashboardName: string }) {
                     <h4 className="report-title">
                       {report.name || "Untitled Report"}
                     </h4>
-                    <StaticChart reportId={report.id} className={chartClass} />
+                    <Chart reportId={report.id} className={chartClass} />
                   </div>
                 );
               })}

@@ -18,6 +18,14 @@ A minimal Vite + React + Express app that renders a Quill dashboard. The fronten
 
    This creates the `quill_sample` database if it is missing and loads `db/seed.sql`: three organizations (`org_acme`, `org_globex`, `org_initech`) and 90 orders with dates relative to today. It is safe to rerun. Set `DATABASE_URL` in `.env` first if your Postgres is not on `localhost:5432`.
 
+   Then give the Quill CLI the tables' columns; it never connects to your database itself. Run the query it prints:
+
+   ```bash
+   quill generate database-schema-query | psql "$DATABASE_URL" --csv
+   ```
+
+   and save the result as `.quill/tableSchemaData.json` in this folder: a JSON array with one object per table, `{"tableName": "public.orders", "displayName": "orders", "columns": [{"columnName": "id", "displayName": "id", "field": "id", "fieldType": "int4", "dataTypeId": ""}, ...]}`, columns in `ordinal_position` order. `quill schema create` reads it, so run every `quill` command from this folder.
+
 3. Copy `.env.example` to `.env` and fill in your Quill keys (`QUILL_PRIVATE_KEY`, `QUILL_PUBLIC_KEY`, `VITE_QUILL_PUBLIC_KEY`).
 
 4. Start the server and client:

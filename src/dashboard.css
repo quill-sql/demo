@@ -303,7 +303,7 @@ body {
   font-weight: 500;
 }
 
-/* StaticChart sizes its SVG to the wrapper, so charts need an explicit height. */
+/* Chart sizes its SVG to the wrapper, so charts need an explicit height. */
 .chart-frame--metric {
   width: 100%;
   height: 120px;

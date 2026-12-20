@@ -18,13 +18,13 @@ A minimal Vite + React + Express app that renders a Quill dashboard. The fronten
 
    This creates the `quill_sample` database if it is missing and loads `db/seed.sql`: three organizations (`org_acme`, `org_globex`, `org_initech`) and 90 orders with dates relative to today. It is safe to rerun. Set `DATABASE_URL` in `.env` first if your Postgres is not on `localhost:5432`.
 
-   Then give the Quill CLI the tables' columns; it never connects to your database itself. Run the query it prints:
+   After `quill env create`, give the Quill CLI the tables' columns; it never connects to your database itself. Use the `DATABASE_URL` from `.env` if yours is not the default:
 
    ```bash
-   quill generate database-schema-query | psql "$DATABASE_URL" --csv
+   quill schema columns --query | psql "postgresql://postgres@localhost:5432/quill_sample" --csv | quill schema columns --import -
    ```
 
-   and save the result as `.quill/tableSchemaData.json` in this folder: a JSON array with one object per table, `{"tableName": "public.orders", "displayName": "orders", "columns": [{"columnName": "id", "displayName": "id", "field": "id", "fieldType": "int4", "dataTypeId": ""}, ...]}`, columns in `ordinal_position` order. `quill schema create` reads it, so run every `quill` command from this folder.
+   This saves `.quill/tableSchemaData.json` in this folder. `quill schema create` reads it, so run every `quill` command from this folder.
 
 3. Copy `.env.example` to `.env` and fill in your Quill keys (`QUILL_PRIVATE_KEY`, `QUILL_PUBLIC_KEY`, `VITE_QUILL_PUBLIC_KEY`).
 
@@ -35,12 +35,6 @@ A minimal Vite + React + Express app that renders a Quill dashboard. The fronten
    ```
 
    The server listens on `3456` and Vite on `5174`, proxying `/quill` to the server.
-
-## Admin access
-
-The `/quill` endpoint in `server/index.ts` passes `adminEnabled: true` to the SDK. Onboarding needs it: the sample database is local, so Quill can't read the tables' columns itself. With the server running, `quill schema columns --script http://localhost:3456/quill` prints a `node -e` command that reads them through this endpoint and saves `.quill/tableSchemaData.json`, which `quill schema create` uses. The CLI itself never calls the endpoint.
-
-For a production deployment, you'd want to gate adminEnabled behind internal access rules, or only have it available in your hosted admin app.
 
 ## Data model
 

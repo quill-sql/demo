@@ -47,6 +47,26 @@ app.post('/quill', authenticate, async (req: Request, res: Response) => {
   }
 });
 
+// Admin endpoint for setup: `quill schema columns --script` reads the tables'
+// columns through it. QuillProvider posts to /quill, never here. Before
+// deploying, remove this route or put it behind your own admin authorization.
+app.post('/admin-quill', authenticate, async (req: Request, res: Response) => {
+  try {
+    const result = await quill.query({
+      tenants: [{ tenantField: 'organization_id', tenantIds: [req.user!.organizationId] }],
+      metadata: req.body.metadata,
+      adminEnabled: true,
+    });
+    res.send(result);
+  } catch (err) {
+    console.error('Quill query error:', err);
+    res.status(500).json({
+      status: 'error',
+      error: err instanceof Error ? err.message : 'Quill query failed',
+    });
+  }
+});
+
 const port = Number(process.env.PORT || 3456);
 app.listen(port, () => {
   console.log(`Quill sample server listening on http://localhost:${port}`);
